@@ -1,11 +1,184 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/nav.astro";
+import Servers from "../components/servers.astro";
+import Mouse from "../components/mouseglow.astro";
+import Count from "../components/count.astro";
+import { TypingAnimation } from "@/components/ui/typing-animation";
+import { ArrowDown } from "lucide-react";
 ---
 
 <Layout>
-	<Welcome />
+	<Mouse />
+	<Nav />
+	<div class="canvas-container">
+		<canvas id="dark-veil-canvas"></canvas>
+	</div>
+	<div class="hero">
+		<div>
+			The{" "}
+			<TypingAnimation
+				words={[
+					"most powerful",
+					"anti-scam",
+					"high-throughput",
+					"anti-raid",
+					"zero-latency",
+					"automated",
+					"easiest",
+				]}
+				deleteSpeed={50}
+				pauseDelay={1500}
+				blinkCursor={true}
+				loop
+				client:load
+			/>
+			<br />
+			Discord Security Bot
+		</div>
+		<div class="vibecode-ahh">Join +1,000 servers and +1,000,000 users</div>
+		<div class="hero-buttons">
+			<button class="invite">Secure your server now</button>
+			<button class="support">Support</button>
+		</div>
+		<p class="servers-text">Servers whom trust in us</p>
+		<Servers class="xd" />
+		<div style="margin-top: 30px;">
+			<ArrowDown />
+		</div>
+	</div>
+	<div class="stats-box">
+		<h2>Words are not enough? Drop the stats</h2>
+		<div class="stats-header">
+			<div class="stat">
+				+<Count to={974} separator="," duration={3} />
+				<p>Protected Guilds</p>
+			</div>
+			<div class="stat">
+				+<Count to={991007} separator="," duration={4} />
+				<p>Protected Members</p>
+			</div>
+		</div>
+		<div class="stats-container">
+			<div class="stat">
+				+<Count to={15409544} separator="," duration={5} />
+				<p>Scanned messages</p>
+			</div>
+			<div class="stat">
+				+<Count to={33634} separator="," duration={6} />
+				<p>Casino Scams Flagged</p>
+			</div>
+			<div class="stat">
+				+<Count to={3842} separator="," duration={7} />
+				<p>NSFW Images/Gifs Flagged</p>
+			</div>
+			<div class="stat">
+				+<Count to={3842} separator="," duration={8} />
+				<p>+18 QR Scams Flagged</p>
+			</div>
+		</div>
+	</div>
+	<p>a</p>
+	<p>a</p>
+	<p>a</p>
+	<p>a</p>
+	<script>
+		import "../components/main.ts";
+	</script>
+	<!-- <Welcome /> -->
 </Layout>
+
+<style>
+	#dark-veil-canvas {
+		height: 400px !important;
+	}
+	.canvas-container {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		z-index: 0;
+		pointer-events: none;
+	}
+	.hero {
+		position: relative; /* Restores flow; z-index safety */
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		font-size: 50px;
+		padding-top: 30vh; /* Replaces top: 30vh to give top spacing */
+	}
+	.hero-buttons {
+		display: flex;
+		justify-content: center;
+		align-content: center;
+		margin-top: 30px;
+		gap: 10px;
+	}
+	/* vibecoded ahh hero, fuck IA*/
+	.vibecode-ahh {
+		/*background-color: #00888d;*/
+		background-color: #703d57;
+		color: white;
+		padding: 4px 20px;
+		width: fit-content;
+		justify-self: center;
+		border-radius: 50px;
+		margin-top: 15px;
+		font-size: 16px;
+		padding-bottom: 7px;
+	}
+	button {
+		background-color: rgba(120, 120, 120, 0.6);
+		color: white;
+		padding: 10px;
+		border-radius: 5px;
+		border: none;
+	}
+	.invite {
+		background-color: #c14f79;
+	}
+	.support {
+		border: 1px solid #c14f79;
+		background-color: transparent;
+	}
+	button:hover {
+		filter: brightness(0.8);
+		transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); /*I love u spikerko*/
+	}
+
+	.xd {
+		/*padding: 50px !important;*/
+		background-color: red;
+	}
+	.servers-text {
+		font-size: 15px;
+		margin: 0;
+		margin-top: 80px;
+	}
+
+	.stats-box {
+		padding: 0 15vw;
+		text-align: center;
+	}
+	.stats-container {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 20px;
+	}
+	.stat {
+		background-color: rgba(from #703d57 r g b / 0.4);
+		padding: 10px 20px;
+		border-radius: 5px;
+	}
+	.stat p {
+		margin: 0;
+	}
+	.stats-header {
+		display: flex;
+		justify-content: center;
+		gap: 20px;
+		padding-bottom: 20px;
+	}
+</style>

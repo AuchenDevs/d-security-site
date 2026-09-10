@@ -1,0 +1,86 @@
+---
+---
+
+<div class="navbar-container" id="navbar">
+	<a href="">
+		<div class="logo-container">
+			<img src="logo_dark.png" class="logo" alt="" />
+			<div class="logo-data">
+				<p>D-Security</p>
+				<p class="auchen-company">An Auchen Project</p>
+			</div>
+		</div>
+	</a>
+
+	<nav class="navbar">
+		<a href="">Docs</a>
+		<a href="">Support</a>
+		<a href="">Top.gg</a>
+	</nav>
+</div>
+
+<script>
+	const navbar = document.getElementById("navbar");
+	if (navbar) {
+		window.addEventListener("scroll", () => {
+			if (window.scrollY > 20) {
+				navbar.classList.add("scrolled");
+			} else {
+				navbar.classList.remove("scrolled");
+			}
+		});
+	}
+</script>
+<style>
+	.navbar-container {
+		position: fixed;
+		display: flex;
+		flex-direction: row;
+
+		background-color: #121213;
+		width: 100vw;
+		height: 6vh;
+		gap: 30px;
+		align-items: center;
+		justify-self: center;
+		transition: all 0.4s;
+		z-index: 10;
+	}
+	.navbar-container.scrolled {
+		margin-top: 15px;
+		border-radius: 10px;
+		background-color: #5d5d6585;
+		backdrop-filter: blur(15px);
+
+		width: 80vw;
+	}
+	.logo-container {
+		padding-left: 30px;
+		display: flex;
+		flex-direction: row;
+	}
+	.navbar {
+		display: flex;
+		gap: 10px;
+	}
+	a {
+		text-decoration: none;
+		color: white;
+	}
+	.logo {
+		width: 35px;
+		aspect-ratio: 284 / 343;
+		object-fit: contain;
+	}
+	.logo-data {
+		padding-left: 15px;
+	}
+	.logo-data p {
+		text-align: center;
+		margin: 0;
+	}
+	.auchen-company {
+		color: rgba(200, 200, 200);
+		font-size: 14px;
+	}
+</style>

@@ -1,0 +1,24 @@
+---
+---
+
+<div class="cursor-glow"></div>
+<style>
+	.cursor-glow {
+		position: fixed;
+		width: 150px;
+		height: 150px;
+		border-radius: 50%;
+		background: rgba(100, 50, 100, 0.7);
+		filter: blur(80px);
+		pointer-events: none;
+		z-index: 1;
+		transform: translate(-50%, -50%);
+	}
+</style>
+<script>
+	document.addEventListener("mousemove", (e) => {
+		const glow = document.querySelector(".cursor-glow");
+		glow.style.left = e.clientX + "px";
+		glow.style.top = e.clientY + "px";
+	});
+</script>

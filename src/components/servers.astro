@@ -1,0 +1,160 @@
+---
+const servers = [
+	{
+		name: "TUFU - 2Unreal5Underground",
+		members: "+54,825",
+		icon: "/tufu.webp",
+		url: "https://discord.gg/eN5GkJdzYf",
+	},
+	{
+		name: "✦JAWA✦ | 70K!",
+		members: "+79,276",
+		icon: "/jawa.webp",
+		url: "https://discord.gg/jawajawajawa",
+	},
+	{
+		name: "Ocean - anticheat.ac",
+		members: "+37,999",
+		icon: "/oceanito.webp",
+		url: "https://discord.gg/N92Zz7f4F",
+	},
+	{
+		name: "[FiveM] training.gg",
+		members: "+22,756",
+		icon: "/quezzy.webp",
+		url: "https://discord.gg/N92Zz7f4F",
+	},
+	{
+		name: "northwestrepair llc",
+		members: "+17,278",
+		icon: "/nwrepair.webp",
+		url: "https://discord.gg/N92Zz7f4F",
+	},
+	{
+		name: "eCafe 🌸",
+		members: "+137,224",
+		icon: "/ecafe.webp",
+		url: "https://discord.com/invite/ecafe",
+	},
+	{
+		name: "WikiDex - La enciclopedia Pokémon",
+		members: "+6,691",
+		icon: "/wikidex.webp",
+		url: "https://discord.gg/Tb6B3Fq",
+	},
+	{
+		name: "Among Us Wiki",
+		members: "+4,516",
+		icon: "/amongus.webp",
+		url: "https://discord.gg/5MKzacq6QD",
+	},
+	{
+		name: "ISHQ🌷India",
+		members: "+66,729",
+		icon: "/ishq.webp",
+		url: "https://discord.gg/HnryMDxre",
+	},
+	{
+		name: "Lovers Cafe™🌷India",
+		members: "+66,729",
+		icon: "/lovers.webp",
+		url: "https://discord.gg/lovers",
+	},
+];
+---
+
+<div class="scrolling-servers">
+	<div class="scrolling-servers-track">
+		{servers.map((server) => (
+			<a href={server.url}>
+				<div class="server-card">
+					<img class="icon" src={server.icon} />
+					<div class="server-data">
+						<p class="server-name">{server.name}</p>
+						<p class="server-name">Members: {server.members}</p>
+					</div>
+				</div>
+			</a>
+		))}
+		{servers.map((server) => (
+			<a href={server.url}>
+				<div class="server-card">
+					<img class="icon" src={server.icon} />
+					<div class="server-data">
+						<p class="server-name">{server.name}</p>
+						<p class="server-name">Members: {server.members}</p>
+					</div>
+				</div>
+			</a>
+		))}
+	</div>
+</div>
+
+<style>
+	.server-card {
+		width: fit-content !important;
+		height: 5vw !important;
+		font-size: 16px;
+		display: flex;
+		text-align: center;
+		background-color: #331a29;
+		border: 1px solid rgba(255, 255, 255, 0.3);
+		border-radius: 6px;
+		padding: 0px 10px;
+		padding-right: 25px;
+	}
+	.server-card:hover {
+		transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); /*I love u spikerko*/
+		border-color: hotpink;
+		filter: brightness(0.8);
+	}
+	.server-name {
+		text-wrap: nowrap;
+	}
+	.server-data {
+		align-content: center;
+		padding-left: 10px;
+	}
+	/* This is starting to look like lyeh lmao*/
+	.server-data p {
+		margin: 0;
+	}
+	.icon {
+		width: 60px;
+		height: 60px;
+		align-self: center;
+		border-radius: 10px;
+	}
+	.scrolling-servers {
+		width: 100%;
+		max-width: 100vw;
+		display: flex;
+		gap: 10px;
+		overflow: hidden;
+		padding-top: 10px;
+
+		mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+	}
+	a {
+		text-decoration: none;
+		color: white;
+	}
+
+	.scrolling-servers-track {
+		display: flex;
+		gap: 10px;
+		width: max-content;
+		animation: scroll 50s linear infinite;
+		transition: 1s;
+	}
+
+	.scrolling-servers-track:hover {
+		animation-play-state: paused;
+	}
+
+	@keyframes scroll {
+		to {
+			transform: translateX(-50%);
+		}
+	}
+</style>

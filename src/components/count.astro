@@ -1,0 +1,137 @@
+---
+interface Props {
+	to: number;
+	from?: number;
+	direction?: "up" | "down";
+	delay?: number;
+	duration?: number;
+	className?: string;
+	startWhen?: boolean;
+	separator?: string;
+}
+
+const {
+	to,
+	from = 0,
+	direction = "up",
+	delay = 0,
+	duration = 2,
+	className = "",
+	startWhen = true,
+	separator = "",
+} = Astro.props;
+
+// Precision handling matching React logic
+const getDecimalPlaces = (num: number) => {
+	const str = num.toString();
+	if (str.includes(".")) {
+		const decimals = str.split(".")[1];
+		if (parseInt(decimals) !== 0) return decimals.length;
+	}
+	return 0;
+};
+
+const maxDecimals = Math.max(getDecimalPlaces(from), getDecimalPlaces(to));
+
+const formatValue = (val: number) => {
+	const hasDecimals = maxDecimals > 0;
+	const options: Intl.NumberFormatOptions = {
+		useGrouping: !!separator,
+		minimumFractionDigits: hasDecimals ? maxDecimals : 0,
+		maximumFractionDigits: hasDecimals ? maxDecimals : 0,
+	};
+
+	const formattedNumber = new Intl.NumberFormat("en-US", options).format(val);
+	return separator ? formattedNumber.replace(/,/g, separator) : formattedNumber;
+};
+
+const initialValue = direction === "down" ? to : from;
+const targetValue = direction === "down" ? from : to;
+const initialText = formatValue(initialValue);
+---
+
+<span
+	class={`count-up ${className}`}
+	data-from={from}
+	data-to={to}
+	data-direction={direction}
+	data-delay={delay}
+	data-duration={duration}
+	data-start-when={startWhen ? "true" : "false"}
+	data-separator={separator}
+	data-max-decimals={maxDecimals}
+>
+	{initialText}
+</span>
+
+<script>
+	// High-performance spring simulation (matches spring damp/stiffness mechanics)
+	function animateCountUp(element: HTMLElement) {
+		const from = parseFloat(element.dataset.from || "0");
+		const to = parseFloat(element.dataset.to || "0");
+		const direction = element.dataset.direction;
+		const delay = parseFloat(element.dataset.delay || "0") * 1000;
+		const duration = parseFloat(element.dataset.duration || "2") * 1000;
+		const separator = element.dataset.separator || "";
+		const maxDecimals = parseInt(element.dataset.maxDecimals || "0", 10);
+
+		const startVal = direction === "down" ? to : from;
+		const endVal = direction === "down" ? from : to;
+
+		const formatValue = (latest: number) => {
+			const hasDecimals = maxDecimals > 0;
+			const options: Intl.NumberFormatOptions = {
+				useGrouping: !!separator,
+				minimumFractionDigits: hasDecimals ? maxDecimals : 0,
+				maximumFractionDigits: hasDecimals ? maxDecimals : 0,
+			};
+
+			const formattedNumber = new Intl.NumberFormat("en-US", options).format(latest);
+			return separator ? formattedNumber.replace(/,/g, separator) : formattedNumber;
+		};
+
+		setTimeout(() => {
+			let startTime: number | null = null;
+
+			// Easing function mimicking the React component's spring dynamics
+			const easeOutExpo = (x: number): number => {
+				return x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
+			};
+
+			const step = (currentTime: number) => {
+				if (!startTime) startTime = currentTime;
+				const progress = Math.min((currentTime - startTime) / duration, 1);
+				const easedProgress = easeOutExpo(progress);
+
+				const currentVal = startVal + (endVal - startVal) * easedProgress;
+				element.textContent = formatValue(currentVal);
+
+				if (progress < 1) {
+					requestAnimationFrame(step);
+				} else {
+					element.textContent = formatValue(endVal);
+				}
+			};
+
+			requestAnimationFrame(step);
+		}, delay);
+	}
+
+	// IntersectionObserver to replace `useInView` with zero dependencies
+	const observer = new IntersectionObserver(
+		(entries) => {
+			entries.forEach((entry) => {
+				if (entry.isIntersecting) {
+					const el = entry.target as HTMLElement;
+					if (el.dataset.startWhen === "true") {
+						animateCountUp(el);
+						observer.unobserve(el);
+					}
+				}
+			});
+		},
+		{ threshold: 0.1 },
+	);
+
+	document.querySelectorAll(".count-up").forEach((el) => observer.observe(el));
+</script>
