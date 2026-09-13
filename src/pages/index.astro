@@ -4,91 +4,230 @@ import Nav from "../components/nav.astro";
 import Servers from "../components/servers.astro";
 import Mouse from "../components/mouseglow.astro";
 import Count from "../components/count.astro";
+import DiscordAlert from "../components/discord-alert.astro";
+import { MagicCard } from "@/components/ui/magic-card";
 import { TypingAnimation } from "@/components/ui/typing-animation";
-import { ArrowDown } from "lucide-react";
+import { Activity, ArrowDown, Shapes } from "lucide-react";
 ---
 
 <Layout>
 	<Mouse />
 	<Nav />
-	<div class="canvas-container">
-		<canvas id="dark-veil-canvas"></canvas>
+
+	<div class="scroll-container">
+		<section class="section">
+			<div class="canvas-container">
+				<canvas id="dark-veil-canvas"></canvas>
+			</div>
+			<div class="hero">
+				<div>
+					The{" "}
+					<TypingAnimation
+						words={[
+							"most powerful",
+							"anti-scam",
+							"high-throughput",
+							"anti-raid",
+							"zero-latency",
+							"automated",
+							"easiest",
+							"99.999% uptime",
+						]}
+						deleteSpeed={50}
+						pauseDelay={1500}
+						blinkCursor={true}
+						loop
+						client:load
+					/>
+					<br />
+					Discord Security Bot
+				</div>
+				<div class="vibecode-ahh">Join +1,000 servers and +1,000,000 users</div>
+				<div class="hero-buttons">
+					<a
+						class="invite main-buttons"
+						href="https://discord.com/oauth2/authorize?client_id=1031537502017826826&scope=bot&permissions=8"
+						target="_blank"
+					>
+						Secure your server now
+					</a>
+					<a class="support main-buttons">Support</a>
+				</div>
+				<p class="servers-text">Servers whom trust in us</p>
+				<Servers class="xd" />
+				<div style="margin-top: 30px;">
+					<ArrowDown />
+				</div>
+			</div>
+		</section>
+
+		<section class="section stats-section">
+			<div class="stats-box">
+				<h2>Words are not enough? Drop the stats</h2>
+				<div class="stats-header">
+					<div class="stat">
+						+<Count to={974} separator="," duration={3} />
+						<p>Protected Guilds</p>
+					</div>
+					<div class="stat">
+						+<Count to={991007} separator="," duration={4} />
+						<p>Protected Members</p>
+					</div>
+				</div>
+				<div class="stats-container">
+					<div class="stat">
+						+<Count to={15409544} separator="," duration={5} />
+						<p>Scanned messages</p>
+					</div>
+					<div class="stat">
+						+<Count to={33634} separator="," duration={6} />
+						<p>Casino Scams Flagged</p>
+					</div>
+					<div class="stat">
+						+<Count to={3842} separator="," duration={7} />
+						<p>NSFW Images/Gifs Flagged</p>
+					</div>
+					<div class="stat">
+						+<Count to={3842} separator="," duration={8} />
+						<p>+18 QR Scams Flagged</p>
+					</div>
+				</div>
+				<div class="index-thigny">
+					<a href="#automod" class="bg-green-300/40">
+						<Shapes size={22} />
+						<span class="">Automod</span>
+					</a>
+					<a href="#antiraid" class="bg-yellow-300/40">
+						<Activity size={22} />
+						<span class="">Antiraid</span>
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<section class="discord-section" id="automod">
+			<!-- what the fuck is 6 and 4xl supposed to mean. idk why I'm using tailwind -->
+			<h2 class="place-self-center pt-15 text-4xl mb-0">Discover the power of Automod</h2>
+			<div class="module-container" style="padding-top: 5vh;">
+				<div class="module-info">
+					<!-- <MagicCard mode="orb" glowFrom="#ee4f27" glowTo="#6b21ef" className="p-8 w-[560px]" client:load> -->
+					<h2>Anti Scam OCR</h2>
+					<p>
+						The <i>best</i> scam detector in Discord. Uses advanced heuristics to detect infragant images
+					</p>
+					<!-- </MagicCard> -->
+				</div>
+				<DiscordAlert
+					image="/modules/scam.png"
+					reason="<strong>Anti Scam</strong> detected a potential scam"
+					prob="420%"
+					latency="2772ms"
+				/>
+			</div>
+			<div class="module-container" style="padding-top: 5vh;">
+				<DiscordAlert
+					image="/modules/nsfw.png"
+					reason="<strong>Anti Scam NFSW</strong> detected <strong>pornographic content</strong>"
+					prob="95.63%"
+					latency="310ms"
+				/>
+				<div class="module-info">
+					<!-- <MagicCard mode="orb" glowFrom="#ee4f27" glowTo="#6b21ef" className="p-8 w-[560px]" client:load> -->
+					<h2>Anti NSFW</h2>
+					<p>
+						Scans all <span class="accent">images</span> and <span class="accent">gifs</span> in search of
+						adult content
+					</p>
+					<!-- </MagicCard> -->
+				</div>
+			</div>
+			<div class="module-container" style="padding-top: 5vh;">
+				<div class="module-info">
+					<!-- <MagicCard mode="orb" glowFrom="#ee4f27" glowTo="#6b21ef" className="p-8 w-[560px]" client:load> -->
+					<h2>AI Automod</h2>
+					<p>
+						Have a big, busy server, and can't be 24/7 watching?
+						<br />
+						Worry not, dear owner, D-Security will ensure your chat stays nice and clean for everyone
+					</p>
+					<!-- </MagicCard> -->
+				</div>
+				<DiscordAlert
+					text="tos tus muertos"
+					reason="<strong>Anti Scam</strong> detected a potential scam"
+					prob="420%"
+					latency="2772ms"
+				/>
+			</div>
+			<div class="module-container" style="padding-top: 5vh;">
+				<DiscordAlert
+					invite="xd"
+					text="discord.gg/teenlizzy"
+					reason="<strong>Anti Scam NFSW</strong> detected <strong>pornographic content</strong>"
+					prob="95.63%"
+					latency="310ms"
+				/>
+				<div class="module-info">
+					<!-- <MagicCard mode="orb" glowFrom="#ee4f27" glowTo="#6b21ef" className="p-8 w-[560px]" client:load> -->
+					<h2>Anti Scam</h2>
+					<p>
+						Scans all <span class="accent">images</span> and <span class="accent">gifs</span> in search of
+						adult content
+					</p>
+					<!-- </MagicCard> -->
+				</div>
+			</div>
+			<div class="module-container" style="padding-top: 5vh;">
+				<div class="module-info">
+					<!-- <MagicCard mode="orb" glowFrom="#ee4f27" glowTo="#6b21ef" className="p-8 w-[560px]" client:load> -->
+					<h2>Anti Phishing</h2>
+					<p>Me da mucha pereza, son las 3:14 de la mañana. Imaginad que hay algo</p>
+					<!-- </MagicCard> -->
+				</div>
+				<DiscordAlert
+					text="Hey, free Steam $50 giftcard! https://streamconnulity.ru/free-50"
+					reason="Sent an url impersonating <strong>steamcommunity.com</strong>"
+					prob="420%"
+					latency="2772ms"
+				/>
+			</div>
+		</section>
+		<section class="antiraid-section" id="antiraid">
+			<h2 class="place-self-center pt-15 text-4xl mb-0">Worried about getting raided? Not anymore!</h2>
+			Will finish in a future, sorry for the issue xd
+		</section>
 	</div>
-	<div class="hero">
-		<div>
-			The{" "}
-			<TypingAnimation
-				words={[
-					"most powerful",
-					"anti-scam",
-					"high-throughput",
-					"anti-raid",
-					"zero-latency",
-					"automated",
-					"easiest",
-				]}
-				deleteSpeed={50}
-				pauseDelay={1500}
-				blinkCursor={true}
-				loop
-				client:load
-			/>
-			<br />
-			Discord Security Bot
-		</div>
-		<div class="vibecode-ahh">Join +1,000 servers and +1,000,000 users</div>
-		<div class="hero-buttons">
-			<button class="invite">Secure your server now</button>
-			<button class="support">Support</button>
-		</div>
-		<p class="servers-text">Servers whom trust in us</p>
-		<Servers class="xd" />
-		<div style="margin-top: 30px;">
-			<ArrowDown />
-		</div>
-	</div>
-	<div class="stats-box">
-		<h2>Words are not enough? Drop the stats</h2>
-		<div class="stats-header">
-			<div class="stat">
-				+<Count to={974} separator="," duration={3} />
-				<p>Protected Guilds</p>
-			</div>
-			<div class="stat">
-				+<Count to={991007} separator="," duration={4} />
-				<p>Protected Members</p>
-			</div>
-		</div>
-		<div class="stats-container">
-			<div class="stat">
-				+<Count to={15409544} separator="," duration={5} />
-				<p>Scanned messages</p>
-			</div>
-			<div class="stat">
-				+<Count to={33634} separator="," duration={6} />
-				<p>Casino Scams Flagged</p>
-			</div>
-			<div class="stat">
-				+<Count to={3842} separator="," duration={7} />
-				<p>NSFW Images/Gifs Flagged</p>
-			</div>
-			<div class="stat">
-				+<Count to={3842} separator="," duration={8} />
-				<p>+18 QR Scams Flagged</p>
-			</div>
-		</div>
-	</div>
-	<p>a</p>
-	<p>a</p>
-	<p>a</p>
-	<p>a</p>
 	<script>
 		import "../components/main.ts";
+		import "@skyra/discord-components-core";
 	</script>
 	<!-- <Welcome /> -->
 </Layout>
 
 <style>
+	@font-face {
+		font-family: "Whitney";
+		src: url("https://cdn.skyra.pw/whitney-font/v2/Book.woff") format("woff");
+		font-weight: 400;
+	}
+
+	@font-face {
+		font-family: "Whitney";
+		src: url("https://cdn.skyra.pw/whitney-font/v2/Medium.woff") format("woff");
+		font-weight: 500;
+	}
+
+	@font-face {
+		font-family: "Whitney";
+		src: url("https://cdn.skyra.pw/whitney-font/v2/Semibold.woff") format("woff");
+		font-weight: 600;
+	}
+
+	@font-face {
+		font-family: "Whitney";
+		src: url("https://cdn.skyra.pw/whitney-font/v2/Bold.woff") format("woff");
+		font-weight: 700;
+	}
 	#dark-veil-canvas {
 		height: 400px !important;
 	}
@@ -106,7 +245,7 @@ import { ArrowDown } from "lucide-react";
 		flex-direction: column;
 		align-items: center;
 		text-align: center;
-		font-size: 50px;
+		font-size: 55px;
 		padding-top: 30vh; /* Replaces top: 30vh to give top spacing */
 	}
 	.hero-buttons {
@@ -126,14 +265,18 @@ import { ArrowDown } from "lucide-react";
 		justify-self: center;
 		border-radius: 50px;
 		margin-top: 15px;
-		font-size: 16px;
+		font-size: 18px;
 		padding-bottom: 7px;
 	}
-	button {
+	.main-buttons {
+		font-family: "Arial";
+		text-decoration: none;
+		font-size: 16px;
 		background-color: rgba(120, 120, 120, 0.6);
 		color: white;
 		padding: 10px;
 		border-radius: 5px;
+		font-size: 16px;
 		border: none;
 	}
 	.invite {
@@ -143,8 +286,8 @@ import { ArrowDown } from "lucide-react";
 		border: 1px solid #c14f79;
 		background-color: transparent;
 	}
-	button:hover {
-		filter: brightness(0.8);
+	.main-buttons:hover {
+		filter: brightness(0.7);
 		transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); /*I love u spikerko*/
 	}
 
@@ -159,8 +302,14 @@ import { ArrowDown } from "lucide-react";
 	}
 
 	.stats-box {
-		padding: 0 15vw;
+		padding: 15vh 15vw;
 		text-align: center;
+		font-size: 1.2rem;
+	}
+	.stats-section {
+		display: flex;
+		align-items: center;
+		justify-content: center;
 	}
 	.stats-container {
 		display: grid;
@@ -180,5 +329,81 @@ import { ArrowDown } from "lucide-react";
 		justify-content: center;
 		gap: 20px;
 		padding-bottom: 20px;
+	}
+	.scroll-container {
+		height: 100vh;
+		overflow-y: hidden;
+	}
+	section {
+		position: relative;
+		min-height: 100vh;
+	}
+	.discord-section {
+		display: flex;
+		justify-content: center;
+		align-items: flex-start;
+		padding: 40px 20px;
+
+		display: flex;
+		flex-direction: column;
+	}
+	.module-container {
+		display: flex;
+		justify-self: center;
+		place-self: center;
+		gap: 15px;
+		margin: 10px 0;
+		background-color: rgba(255, 255, 255, 0.05);
+
+		z-index: 2;
+		border: 1px solid rgba(255, 255, 255, 0.1);
+		border-radius: 12px;
+		padding: 20px;
+	}
+	.module-info {
+		background-color: #703d5766;
+		padding: 10px 15px;
+		margin: 0 20px;
+		height: fit-content;
+
+		width: fit-content;
+		place-self: center;
+		border-radius: 10px;
+	}
+
+	.module-info :is(h2, p) {
+		margin: 0;
+	}
+	/* todo: vibecode ahh glowy text*/
+	.accent {
+		font-weight: bold;
+	}
+	.antiraid-section {
+		align-items: flex-start;
+		padding: 40px 20px;
+	}
+	.index-thigny {
+		display: flex;
+		gap: 10px;
+		justify-self: center;
+		padding-top: 40px;
+	}
+	.index-thigny a {
+		text-decoration: none;
+		color: white;
+		padding: 4px 9px;
+		transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+		border: 1px solid transparent;
+		border-radius: 9px;
+		align-items: center;
+		display: flex;
+		gap: 8px;
+	}
+	.index-thigny a span {
+		position: relative;
+		top: 2px; /* Adjust if the font has an uneven cap-height/baseline */
+	}
+	.index-thigny a:hover {
+		filter: brightness(0.6);
 	}
 </style>

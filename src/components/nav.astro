@@ -13,17 +13,27 @@
 	</a>
 
 	<nav class="navbar">
-		<a href="">Docs</a>
-		<a href="">Support</a>
-		<a href="">Top.gg</a>
+		<a href="https://docs.d-sec.auchen.net" target="_blank">
+			Docs
+		</a>
+		<a href="https://discord.gg/wr9bRKDaSR" target="_blank">
+			Support
+		</a>
+		<a href="https://top.gg/bot/1031537502017826826/" target="_blank">
+			Top.gg
+		</a>
+		<a href="https://status.auchen.net" target="_blank">
+			Status
+		</a>
 	</nav>
 </div>
 
 <script>
 	const navbar = document.getElementById("navbar");
-	if (navbar) {
-		window.addEventListener("scroll", () => {
-			if (window.scrollY > 20) {
+	const container = document.querySelector(".scroll-container");
+	if (navbar && container) {
+		container.addEventListener("scroll", () => {
+			if (container.scrollTop > container.clientHeight * 0.5) {
 				navbar.classList.add("scrolled");
 			} else {
 				navbar.classList.remove("scrolled");
@@ -32,6 +42,7 @@
 	}
 </script>
 <style>
+	@import "tailwindcss";
 	.navbar-container {
 		position: fixed;
 		display: flex;
@@ -49,7 +60,7 @@
 	.navbar-container.scrolled {
 		margin-top: 15px;
 		border-radius: 10px;
-		background-color: #5d5d6585;
+		background-color: #5d5d654d;
 		backdrop-filter: blur(15px);
 
 		width: 80vw;
@@ -60,12 +71,29 @@
 		flex-direction: row;
 	}
 	.navbar {
+		position: absolute;
 		display: flex;
+		align-content: center;
 		gap: 10px;
+		right: 50%;
+		transform: translateX(50%);
+		background-color: #0000004f;
+		border: 1px solid rgba(100, 100, 100, 0.3);
+		padding: 4px 10px;
+		border-radius: 12px;
+		font-size: 14px;
 	}
 	a {
 		text-decoration: none;
 		color: white;
+		padding: 4px 9px;
+		transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+		border: 1px solid transparent;
+		border-radius: 9px;
+	}
+	.navbar a:hover {
+		background-color: rgba(100, 100, 100, 0.2);
+		border: 1px solid rgba(100, 100, 100, 0.3);
 	}
 	.logo {
 		width: 35px;
@@ -73,7 +101,7 @@
 		object-fit: contain;
 	}
 	.logo-data {
-		padding-left: 15px;
+		padding-left: 20px;
 	}
 	.logo-data p {
 		text-align: center;

@@ -1,0 +1,55 @@
+---
+interface Props {
+	image?: string;
+	text?: string;
+	reason: string;
+	latency: string;
+	prob?: string;
+	invite?: string;
+}
+
+const { image, reason, latency, prob, text, invite } = Astro.props;
+import Invite from "./discord-invite.astro";
+---
+
+<div class="p-4 text-gray-200 discord-message">
+	<discord-messages class="bg-white/5 p-4 rounded-2xl">
+		<discord-message class="bg-red-500/20 rounded-md" author="Bad Actor" avatar="blue" timestamp="22:38">
+			{(text && text) ||
+				(image && (
+					<>
+						<span class="inline-flex items-center gap-1 bg-[#292C51] text-[#dfd7ff] px-1.5 py-0.5 rounded text-sm">
+							📎 1.jpg
+						</span>
+						<div class="mt-1">
+							<img src={image} class="max-w-100 image" />
+						</div>
+					</>
+				))}
+			{invite && <Invite />}
+		</discord-message>
+
+		<discord-message author="D-Security" avatar="logo.png" role-color="#d9b8c4" bot verified timestamp="22:38">
+			<discord-embed slot="embeds" color="#d9b8c4">
+				<discord-embed-description slot="description">
+					<strong>Bad actor</strong> made an AutoMod violation.
+					<br />
+					Reason: <span set:html={reason} /> {prob && <code class="bg-[#151618] rounded">({prob})</code>}
+					<br />
+					<br />
+					01234567890123456789 | {latency}
+				</discord-embed-description>
+			</discord-embed>
+		</discord-message>
+	</discord-messages>
+</div>
+
+<style>
+	.discord-message {
+		width: fit-content;
+		font-family: "gg sans";
+	}
+	.image {
+		border-radius: 12px !important;
+	}
+</style>
