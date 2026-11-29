@@ -1,63 +1,75 @@
 ---
+import { Image } from "astro:assets";
+import tufu from "../assets/tufu.webp";
+import jawa from "../assets/jawa.webp";
+import oceanito from "../assets/oceanito.webp";
+import quezzy from "../assets/quezzy.webp";
+import nwrepair from "../assets/nwrepair.webp";
+import ecafe from "../assets/ecafe.webp";
+import wikidex from "../assets/wikidex.webp";
+import amongus from "../assets/amongus.webp";
+import ishq from "../assets/ishq.webp";
+import lovers from "../assets/lovers.webp";
+
 const servers = [
 	{
 		name: "TUFU - 2Unreal5Underground",
 		members: "+54,825",
-		icon: "/tufu.webp",
+		icon: tufu,
 		url: "https://discord.gg/eN5GkJdzYf",
 	},
 	{
 		name: "✦JAWA✦ | 70K!",
 		members: "+79,276",
-		icon: "/jawa.webp",
+		icon: jawa,
 		url: "https://discord.gg/jawajawajawa",
 	},
 	{
 		name: "Ocean - anticheat.ac",
 		members: "+37,999",
-		icon: "/oceanito.webp",
+		icon: oceanito,
 		url: "https://discord.gg/N92Zz7f4F",
 	},
 	{
 		name: "[FiveM] training.gg",
 		members: "+22,756",
-		icon: "/quezzy.webp",
+		icon: quezzy,
 		url: "https://discord.gg/N92Zz7f4F",
 	},
 	{
 		name: "northwestrepair llc",
 		members: "+17,278",
-		icon: "/nwrepair.webp",
+		icon: nwrepair,
 		url: "https://discord.gg/N92Zz7f4F",
 	},
 	{
 		name: "eCafe 🌸",
 		members: "+137,224",
-		icon: "/ecafe.webp",
+		icon: ecafe,
 		url: "https://discord.com/invite/ecafe",
 	},
 	{
 		name: "WikiDex - La enciclopedia Pokémon",
 		members: "+6,691",
-		icon: "/wikidex.webp",
+		icon: wikidex,
 		url: "https://discord.gg/Tb6B3Fq",
 	},
 	{
 		name: "Among Us Wiki",
 		members: "+4,516",
-		icon: "/amongus.webp",
+		icon: amongus,
 		url: "https://discord.gg/5MKzacq6QD",
 	},
 	{
 		name: "ISHQ🌷India",
 		members: "+66,729",
-		icon: "/ishq.webp",
+		icon: ishq,
 		url: "https://discord.gg/HnryMDxre",
 	},
 	{
 		name: "Lovers Cafe™🌷India",
 		members: "+66,729",
-		icon: "/lovers.webp",
+		icon: lovers,
 		url: "https://discord.gg/lovers",
 	},
 ];
@@ -68,7 +80,7 @@ const servers = [
 		{servers.map((server) => (
 			<a href={server.url}>
 				<div class="server-card">
-					<img class="icon" src={server.icon} />
+					<Image class="icon" src={server.icon} alt={server.name} width={60} height={60} loading="lazy" />
 					<div class="server-data">
 						<p class="server-name">{server.name}</p>
 						<p class="server-name">Members: {server.members}</p>
@@ -79,7 +91,7 @@ const servers = [
 		{servers.map((server) => (
 			<a href={server.url}>
 				<div class="server-card">
-					<img class="icon" src={server.icon} />
+					<Image class="icon" src={server.icon} alt={server.name} width={60} height={60} loading="lazy" />
 					<div class="server-data">
 						<p class="server-name">{server.name}</p>
 						<p class="server-name">Members: {server.members}</p>

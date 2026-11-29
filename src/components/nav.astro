@@ -4,7 +4,7 @@
 <div class="navbar-container" id="navbar">
 	<a href="">
 		<div class="logo-container">
-			<img src="logo_dark.png" class="logo" alt="" />
+			<img src="/logo_light.png" class="logo" alt="" />
 			<div class="logo-data">
 				<p>D-Security</p>
 				<p class="auchen-company">An Auchen Project</p>
@@ -110,5 +110,32 @@
 	.auchen-company {
 		color: rgba(200, 200, 200);
 		font-size: 14px;
+	}
+
+	@media (pointer: coarse) {
+		.navbar-container {
+			height: auto;
+			padding: 8px 0;
+		}
+		.logo-container {
+			padding-left: 12px;
+		}
+		.auchen-company {
+			display: none;
+		}
+		.logo-data {
+			padding-left: 10px;
+		}
+		.navbar {
+			position: static;
+			transform: none;
+			margin-left: auto;
+			margin-right: 10px;
+			font-size: 12px;
+			gap: 4px;
+		}
+		.navbar a {
+			padding: 4px 6px;
+		}
 	}
 </style>

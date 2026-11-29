@@ -160,7 +160,9 @@ export class DarkVeil {
     const w = parent.clientWidth
     const h = parent.clientHeight
     this.renderer.setSize(w * this.opts.resolutionScale, h * this.opts.resolutionScale)
-    this.program.uniforms.uResolution.value.set(w, h)
+    this.canvas.style.width = `${w}px`
+    this.canvas.style.height = `${h}px`
+    this.program.uniforms.uResolution.value.set(this.canvas.width, this.canvas.height)
   }
 
   destroy() {

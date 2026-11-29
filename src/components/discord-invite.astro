@@ -1,4 +1,6 @@
 ---
+import tetorras from "../assets/tetorras.png";
+
 interface Props {
 	serverName?: string;
 	iconUrl?: string;
@@ -11,7 +13,7 @@ interface Props {
 
 const {
 	serverName = "Lizzy's secret 🔥",
-	iconUrl = "./modules/tetorras.png",
+	iconUrl = tetorras.src,
 	bannerGradient = "radial-gradient(105.43% 127.05% at 50.1% 127.05%, rgb(255, 255, 255) 20.65%, rgb(229, 218, 218) 85.16%)",
 	onlineCount = 19,
 	memberCount = 155,
@@ -87,26 +89,30 @@ const {
 <style>
 	@font-face {
 		font-family: "gg sans";
-		src: url("./fonts/ggregular.ttf") format("ttf");
+		src: url("./fonts/ggregular.woff2") format("woff2");
 		font-weight: 400;
+		font-display: swap;
 	}
 
 	@font-face {
 		font-family: "gg sans";
-		src: url("./fonts/ggsemi.ttf") format("ttf");
+		src: url("./fonts/ggsemi.woff2") format("woff2");
 		font-weight: 500;
+		font-display: swap;
 	}
 
 	@font-face {
 		font-family: "gg sans";
-		src: url("./fonts/ggmedium.ttf") format("ttf");
+		src: url("./fonts/ggmedium.woff2") format("woff2");
 		font-weight: 600;
+		font-display: swap;
 	}
 
 	@font-face {
 		font-family: "gg sans";
-		src: url("./fonts/ggbold.ttf") format("ttf");
+		src: url("./fonts/ggbold.woff2") format("woff2");
 		font-weight: 700;
+		font-display: swap;
 	}
 	.discord-invite-card {
 		width: 320px;

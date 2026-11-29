@@ -8,6 +8,8 @@ import DiscordAlert from "../components/discord-alert.astro";
 import { MagicCard } from "@/components/ui/magic-card";
 import { TypingAnimation } from "@/components/ui/typing-animation";
 import { Activity, ArrowDown, Shapes } from "lucide-react";
+import scamPng from "../assets/scam.png";
+import nsfwPng from "../assets/nsfw.png";
 ---
 
 <Layout>
@@ -37,7 +39,7 @@ import { Activity, ArrowDown, Shapes } from "lucide-react";
 						pauseDelay={1500}
 						blinkCursor={true}
 						loop
-						client:load
+						client:idle
 					/>
 					<br />
 					Discord Security Bot
@@ -54,7 +56,7 @@ import { Activity, ArrowDown, Shapes } from "lucide-react";
 					<a class="support main-buttons">Support</a>
 				</div>
 				<p class="servers-text">Servers whom trust in us</p>
-				<Servers class="xd" />
+				<Servers />
 				<div style="margin-top: 30px;">
 					<ArrowDown />
 				</div>
@@ -118,7 +120,7 @@ import { Activity, ArrowDown, Shapes } from "lucide-react";
 					<!-- </MagicCard> -->
 				</div>
 				<DiscordAlert
-					image="/modules/scam.png"
+					image={scamPng}
 					reason="<strong>Anti Scam</strong> detected a potential scam"
 					prob="420%"
 					latency="2772ms"
@@ -126,7 +128,7 @@ import { Activity, ArrowDown, Shapes } from "lucide-react";
 			</div>
 			<div class="module-container" style="padding-top: 5vh;">
 				<DiscordAlert
-					image="/modules/nsfw.png"
+					image={nsfwPng}
 					reason="<strong>Anti Scam NFSW</strong> detected <strong>pornographic content</strong>"
 					prob="95.63%"
 					latency="310ms"
@@ -199,7 +201,6 @@ import { Activity, ArrowDown, Shapes } from "lucide-react";
 	</div>
 	<script>
 		import "../components/main.ts";
-		import "@skyra/discord-components-core";
 	</script>
 	<!-- <Welcome /> -->
 </Layout>
@@ -245,7 +246,7 @@ import { Activity, ArrowDown, Shapes } from "lucide-react";
 		flex-direction: column;
 		align-items: center;
 		text-align: center;
-		font-size: 55px;
+		font-size: clamp(30px, 7vw, 55px);
 		padding-top: 30vh; /* Replaces top: 30vh to give top spacing */
 	}
 	.hero-buttons {
@@ -291,10 +292,6 @@ import { Activity, ArrowDown, Shapes } from "lucide-react";
 		transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); /*I love u spikerko*/
 	}
 
-	.xd {
-		/*padding: 50px !important;*/
-		background-color: red;
-	}
 	.servers-text {
 		font-size: 15px;
 		margin: 0;
@@ -332,6 +329,7 @@ import { Activity, ArrowDown, Shapes } from "lucide-react";
 	}
 	.scroll-container {
 		height: 100vh;
+		height: 100dvh;
 		overflow-y: hidden;
 	}
 	section {
@@ -405,5 +403,48 @@ import { Activity, ArrowDown, Shapes } from "lucide-react";
 	}
 	.index-thigny a:hover {
 		filter: brightness(0.6);
+	}
+
+	/* Touch devices: no wheel events, so the custom snap scroller can't work.
+	   Let native touch scrolling take over. */
+	@media (pointer: coarse) {
+		.scroll-container {
+			overflow-y: auto;
+			scrollbar-width: none;
+			-webkit-overflow-scrolling: touch;
+		}
+		.scroll-container::-webkit-scrollbar {
+			display: none;
+		}
+		.hero {
+			padding-top: 18vh;
+			padding-left: 10px;
+			padding-right: 10px;
+		}
+		.vibecode-ahh {
+			font-size: 14px;
+			padding: 4px 14px;
+		}
+		.stats-box {
+			padding: 8vh 3vw;
+		}
+		.stats-container {
+			grid-template-columns: repeat(2, 1fr);
+		}
+		.module-container {
+			flex-direction: column;
+			width: 100%;
+		}
+		.module-info {
+			margin: 0;
+			width: 100%;
+			box-sizing: border-box;
+			text-align: center;
+		}
+		.discord-message {
+			width: 100%;
+			max-width: 100%;
+			min-width: 0;
+		}
 	}
 </style>

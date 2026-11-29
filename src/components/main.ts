@@ -1,8 +1,22 @@
 import { DarkVeil } from './dark-veil'
 
+const automodSection = document.getElementById('automod')
+if (automodSection) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        import('@skyra/discord-components-core')
+        io.disconnect()
+      }
+    },
+    { rootMargin: '1000px' }
+  )
+  io.observe(automodSection)
+}
+
 const canvas = document.getElementById('dark-veil-canvas') as HTMLCanvasElement
 if (canvas) {
-  const veil = new DarkVeil(canvas, { hueShift: 277 }) // 40
+  const veil = new DarkVeil(canvas, { hueShift: 277, resolutionScale: 0.5 }) // 40
   veil.init()
 }
 
